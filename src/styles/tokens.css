@@ -1,0 +1,73 @@
+/* ORBIT STUDIO — design tokens. Single source of truth for colour, type, spacing and motion. */
+:root {
+  /* Brand palette (exact six colours) */
+  --c-abyss: #06141b;      /* main background */
+  --c-navy: #11212d;       /* secondary backgrounds, navbar, footer */
+  --c-slate: #253745;      /* cards, surfaces, panels */
+  --c-steel: #4a5c6a;      /* borders, dividers, subtle accents */
+  --c-mist: #9ba8ab;       /* secondary text, muted elements */
+  --c-platinum: #ccd0cf;   /* primary text, headings, highlights */
+
+  /* RGB channels for alpha compositing */
+  --rgb-abyss: 6, 20, 27;
+  --rgb-navy: 17, 33, 45;
+  --rgb-slate: 37, 55, 69;
+  --rgb-steel: 74, 92, 106;
+  --rgb-mist: 155, 168, 171;
+  --rgb-platinum: 204, 208, 207;
+
+  /* Semantic roles */
+  --bg: var(--c-abyss);
+  --bg-elev: var(--c-navy);
+  --surface: var(--c-slate);
+  --surface-soft: rgba(var(--rgb-slate), 0.45);
+  --border: rgba(var(--rgb-steel), 0.55);
+  --border-strong: var(--c-steel);
+  --text: var(--c-platinum);
+  --text-muted: var(--c-mist);
+  --text-faint: rgba(var(--rgb-mist), 0.7);
+  --focus: var(--c-platinum);
+  --danger: #d9a5a0; /* only for form errors — desaturated to sit with the palette */
+
+  /* Typography */
+  --font-display: 'Sora', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+  --fs-hero: clamp(2.6rem, 1.2rem + 6vw, 6.6rem);
+
+  /* Spacing (8pt rhythm) */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --s-10: 8rem;
+  --section-y: clamp(5rem, 3rem + 7vw, 9rem);
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-lg: 18px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 180ms;
+  --dur: 320ms;
+  --dur-slow: 700ms;
+
+  --nav-h: 72px;
+}

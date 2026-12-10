@@ -1,0 +1,91 @@
+.marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-block: 1px solid var(--border);
+  user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+.marquee__set {
+  display: flex;
+  flex-shrink: 0;
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.marquee__sep {
+  display: inline-block;
+  color: var(--c-steel);
+  font-weight: 400;
+  transition: color 0.6s var(--ease-out);
+}
+.marquee:hover .marquee__sep {
+  color: var(--c-mist);
+}
+
+.marquee--xl {
+  padding-block: clamp(1.1rem, 0.6rem + 1.8vw, 2.2rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2rem, 1rem + 4.6vw, 5.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.marquee--xl .marquee__item {
+  color: var(--c-platinum);
+}
+.marquee--xl .marquee__item:nth-child(even) {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(var(--rgb-mist), 0.75);
+}
+.marquee--xl .marquee__sep {
+  font-size: 0.5em;
+  margin-inline: 0.6em;
+}
+
+.marquee--md {
+  padding-block: 1.25rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 0.8rem + 1.2vw, 1.75rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--c-mist);
+}
+.marquee--md .marquee__sep {
+  margin-inline: 1.2em;
+  font-size: 0.7em;
+}
+
+.marquee--sm {
+  padding-block: 1rem;
+  border: 0;
+}
+.marquee--sm .marquee__sep {
+  margin-inline: 0.75rem;
+  font-size: 0;
+}
+
+.marquee--static {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.marquee__static {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em 0;
+  padding-inline: var(--gutter);
+}
+.marquee--xl.marquee--static {
+  font-size: clamp(1.4rem, 0.8rem + 2.6vw, 3rem);
+}

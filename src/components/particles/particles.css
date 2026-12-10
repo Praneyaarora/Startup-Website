@@ -1,0 +1,20 @@
+.particle-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.particle-field canvas {
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-out);
+}
+.particle-field.is-ready canvas {
+  opacity: 1;
+}
+/* No-WebGL fallback: a static, sharp dot lattice in brand tones */
+.particle-field.is-fallback {
+  background-image: radial-gradient(rgba(var(--rgb-mist), 0.35) 1px, transparent 1.3px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 65% 50%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 65% 50%, #000 10%, transparent 70%);
+}
