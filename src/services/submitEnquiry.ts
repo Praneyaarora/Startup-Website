@@ -44,12 +44,18 @@ export async function submitEnquiry(data: Enquiry): Promise<SubmitResult> {
   const mode = backendMode();
 
   if (mode === 'google-sheets') {
+    const safePayload = Object.fromEntries(
+      Object.entries(payload).map(([k, v]) => [
+        k,
+        typeof v === 'string' && /^[=+\-@]/.test(v.trim()) ? `'${v.trim()}` : v,
+      ]),
+    );
     // Use text/plain so the browser avoids a CORS preflight OPTIONS request that Apps Script rejects.
     const res = await fetch(env.VITE_GOOGLE_SHEETS_URL as string, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       redirect: 'follow',
-      body: JSON.stringify(payload),
+      body: JSON.stringify(safePayload),
     });
     if (!res.ok) throw new Error(`Google Sheets returned ${res.status}.`);
     const text = await res.text();

@@ -43,21 +43,26 @@ function doPost(e) {
       sheet.setFrozenRows(1);
     }
 
+    const cell = (val) => {
+      const s = val == null ? '' : String(val);
+      return /^[=+\-@]/.test(s.trim()) ? `'${s.trim()}` : s;
+    };
+
     sheet.appendRow([
-      data.submitted_at || new Date().toISOString(),
-      data.kind || 'enquiry',
-      data.fullName || '',
-      data.email || '',
-      data.phone || '',
-      data.organization || '',
-      data.industry || '',
-      data.service || '',
-      data.description || '',
-      data.budget || '',
-      data.contactMethod || '',
-      data.preferredTimes || '',
-      data.timezone || '',
-      data.source || '',
+      cell(data.submitted_at || new Date().toISOString()),
+      cell(data.kind || 'enquiry'),
+      cell(data.fullName),
+      cell(data.email),
+      cell(data.phone),
+      cell(data.organization),
+      cell(data.industry),
+      cell(data.service),
+      cell(data.description),
+      cell(data.budget),
+      cell(data.contactMethod),
+      cell(data.preferredTimes),
+      cell(data.timezone),
+      cell(data.source),
     ]);
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
