@@ -1,47 +1,63 @@
-/* ORBIT STUDIO — design tokens. Single source of truth for colour, type, spacing and motion. */
+/* Punchy retro-editorial palette inspired by the poster reference (no neon). */
 :root {
-  /* Brand palette (exact six colours) */
-  --c-abyss: #06141b;      /* main background */
-  --c-navy: #11212d;       /* secondary backgrounds, navbar, footer */
-  --c-slate: #253745;      /* cards, surfaces, panels */
-  --c-steel: #4a5c6a;      /* borders, dividers, subtle accents */
-  --c-mist: #9ba8ab;       /* secondary text, muted elements */
-  --c-platinum: #ccd0cf;   /* primary text, headings, highlights */
+  /* Core palette */
+  --c-abyss: #0b0908;        /* warm ink black (lower bands, main body) */
+  --c-navy: #140d0a;         /* warm dark espresso surfaces */
+  --c-crimson: #591106;      /* deep punchy cinema crimson */
+  --c-crimson-dark: #3b0b04; /* darker oxblood */
+  --c-slate: #1c120e;        /* card surface */
+  --c-steel: #6e2d1a;        /* warm rust border */
+  --c-mist: #d8c8ae;         /* warm parchment secondary text */
+  --c-platinum: #f2dd92;     /* punchy butter-cream display headline */
+  --c-gold: #e4b53c;         /* mustard-gold secondary headings & badges */
+
+  /* Warm brand channel aliases */
+  --c-brand: var(--c-platinum);
+  --c-brand-light: var(--c-gold);
+  --c-brand-border: rgba(242, 221, 146, 0.35);
+  --c-surface-glass: rgba(20, 13, 10, 0.88);
+  --c-stroke-warm: rgba(242, 221, 146, 0.22);
+  --c-glow-soft: rgba(89, 17, 6, 0.45);
 
   /* RGB channels for alpha compositing */
-  --rgb-abyss: 6, 20, 27;
-  --rgb-navy: 17, 33, 45;
-  --rgb-slate: 37, 55, 69;
-  --rgb-steel: 74, 92, 106;
-  --rgb-mist: 155, 168, 171;
-  --rgb-platinum: 204, 208, 207;
+  --rgb-abyss: 11, 9, 8;
+  --rgb-navy: 20, 13, 10;
+  --rgb-crimson: 89, 17, 6;
+  --rgb-slate: 28, 18, 14;
+  --rgb-steel: 110, 45, 26;
+  --rgb-mist: 216, 200, 174;
+  --rgb-platinum: 242, 221, 146;
+  --rgb-brand: 228, 181, 60;
 
   /* Semantic roles */
   --bg: var(--c-abyss);
   --bg-elev: var(--c-navy);
   --surface: var(--c-slate);
-  --surface-soft: rgba(var(--rgb-slate), 0.45);
-  --border: rgba(var(--rgb-steel), 0.55);
-  --border-strong: var(--c-steel);
-  --text: var(--c-platinum);
-  --text-muted: var(--c-mist);
-  --text-faint: rgba(var(--rgb-mist), 0.7);
-  --focus: var(--c-platinum);
-  --danger: #d9a5a0; /* only for form errors — desaturated to sit with the palette */
+  --surface-soft: var(--c-surface-glass);
+  --border: rgba(242, 221, 146, 0.14);
+  --border-warm: rgba(228, 181, 60, 0.28);
+  --border-strong: rgba(242, 221, 146, 0.36);
+  --text: #fbf3d5;
+  --text-muted: #d3c2a6;
+  --text-faint: rgba(211, 194, 166, 0.65);
+  --focus: var(--c-gold);
+  --danger: #f08a80;
 
   /* Typography */
-  --font-display: 'Sora', 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-poster: 'Archivo Black', 'Barlow Condensed', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Sora', system-ui, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Menlo, Consolas, monospace;
 
   --fs-xs: 0.75rem;
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
-  --fs-md: 1.125rem;
-  --fs-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --fs-xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
-  --fs-2xl: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
-  --fs-hero: clamp(2.6rem, 1.2rem + 6vw, 6.6rem);
+  --fs-md: 1.0625rem;
+  --fs-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+  --fs-xl: clamp(1.7rem, 1.35rem + 1.3vw, 2.5rem);
+  --fs-2xl: clamp(2.2rem, 1.5rem + 2.8vw, 3.6rem);
+  --fs-hero: clamp(3.3rem, 1.8rem + 6.8vw, 7.2rem);
 
   /* Spacing (8pt rhythm) */
   --s-1: 0.25rem;
@@ -52,15 +68,15 @@
   --s-6: 2rem;
   --s-7: 3rem;
   --s-8: 4rem;
-  --s-9: 6rem;
-  --s-10: 8rem;
-  --section-y: clamp(5rem, 3rem + 7vw, 9rem);
-  --container: 1240px;
-  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3rem);
+  --s-9: 5.5rem;
+  --s-10: 7.5rem;
+  --section-y: clamp(4rem, 2.5rem + 5vw, 6.25rem);
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 2.5rem);
 
   --radius-sm: 6px;
   --radius: 12px;
-  --radius-lg: 18px;
+  --radius-lg: 16px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

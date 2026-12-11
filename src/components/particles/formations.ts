@@ -15,7 +15,7 @@ export type Formation = {
   edges: number[]; // pairs of particle indices connected by lines
 };
 
-export type FormationName = 'hero' | 'network' | 'wave';
+export type FormationName = 'hero' | 'network' | 'wave' | 'ambient';
 
 function rng(seed: number) {
   let s = seed >>> 0;
@@ -237,7 +237,38 @@ function wave(density: number): Formation {
   return B.build();
 }
 
+/** AMBIENT — light, minimal floating particles for a clean hero backdrop. */
+function ambient(density: number): Formation {
+  const r = rng(42);
+  const B = new Builder(r);
+  const count = Math.round(280 * Math.max(density, 0.45));
+  const pts: number[][] = [];
+  for (let i = 0; i < count; i++) {
+    const x = (r() - 0.5) * 22;
+    const y = (r() - 0.5) * 11;
+    const z = (r() - 0.5) * 6 - 1;
+    const p = [x, y, z];
+    const highlight = r() > 0.72;
+    const id = B.add(p, {
+      size: highlight ? 2.8 + r() * 2.2 : 1.2 + r() * 1.4,
+      tone: highlight ? 0.65 + r() * 0.35 : 0.18 + r() * 0.42,
+    });
+    pts[id] = p;
+  }
+  // Connect only a few nearby highlight nodes for a very light, airy feel
+  const maxLink = Math.min(48, count);
+  for (let i = 0; i < maxLink; i++) {
+    for (let j = i + 1; j < maxLink; j++) {
+      if (dist2(pts[i], pts[j]) < 4.5) {
+        B.edges.push(i, j);
+      }
+    }
+  }
+  return B.build();
+}
+
 export function buildFormation(name: FormationName, density: number): Formation {
+  if (name === 'ambient') return ambient(density);
   if (name === 'network') return network(density);
   if (name === 'wave') return wave(density);
   return hero(density);

@@ -6,19 +6,24 @@ import { Button } from '../ui/Button';
 
 const LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/work', label: 'Our Work' },
+  { to: '/work', label: 'Examples' },
   { to: '/contact', label: 'Contact' },
 ];
 
 export function Navbar() {
   const { pathname } = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
   const [indicator, setIndicator] = useState({ x: 0, w: 0, visible: false });
 
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 12);
+    const on = () => {
+      setScrolled(window.scrollY > 12);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0);
+    };
     on();
     window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
@@ -78,7 +83,7 @@ export function Navbar() {
             ))}
           </ul>
           <Button to="/contact#enquiry" variant="primary" className="btn--sm">
-            Let&apos;s Talk
+            Get Started
           </Button>
         </nav>
         <button
@@ -91,6 +96,7 @@ export function Navbar() {
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
+      <span className="nav__progress" style={{ transform: `scaleX(${progress.toFixed(3)})` }} aria-hidden="true" />
       <div id="mobile-menu" className="nav__mobile" hidden={!open}>
         <ul>
           {LINKS.map((l, i) => (

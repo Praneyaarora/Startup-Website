@@ -17,7 +17,7 @@ export function ProjectCard({ project, large = false }: { project: Project; larg
           <div className="pcard__preview">
             <ProjectPreview slug={project.slug} />
           </div>
-          <span className="pcard__badge">Concept project</span>
+          <span className="pcard__badge">Example</span>
         </div>
         <div className="pcard__body">
           <div className="pcard__meta">

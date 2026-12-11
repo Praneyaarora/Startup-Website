@@ -1,33 +1,27 @@
 import { Hero } from '../components/sections/Hero';
+import { HighlightsStrip } from '../components/sections/HighlightsStrip';
+import { ShowcasePanel } from '../components/sections/ShowcasePanel';
 import { Services } from '../components/sections/Services';
-import { TechStack } from '../components/sections/TechStack';
-import { Industries } from '../components/sections/Industries';
+import { FeatureSplits } from '../components/sections/FeatureSplits';
 import { Process } from '../components/sections/Process';
-import { FeaturedProjects } from '../components/sections/FeaturedProjects';
 import { CtaBand } from '../components/sections/CtaBand';
-import { Marquee } from '../components/ui/Marquee';
 import { useReveal } from '../motion/useReveal';
 import { useDocumentTitle } from './useDocumentTitle';
 
 export default function Home() {
   useReveal('home');
-  useDocumentTitle('ORBIT STUDIO — Software, Data & AI Solutions');
+  useDocumentTitle('ORBIT STUDIO — Websites, Smart Catalogs & Business AI');
   return (
     <>
       <Hero />
-      <Marquee
-        label="Data intelligence, software engineering, digital solutions, AI and automation"
-        items={['Data Intelligence', 'Software Engineering', 'Digital Solutions', 'AI & Automation']}
-        speed={70}
-      />
+      <HighlightsStrip />
       <Services />
-      <TechStack />
-      <Industries />
+      <ShowcasePanel />
+      <FeatureSplits />
       <Process />
-      <FeaturedProjects />
       <CtaBand
-        title="Have an idea? Let's engineer it."
-        text="Tell us about your business and the problem you want to solve. We'll come back with a practical technical approach."
+        title="Ready to make your business easier to run?"
+        text="Tell us what you want — a clean website, WhatsApp & Instagram AI, a smart catalog, or an AI tool for your shop."
       />
     </>
   );

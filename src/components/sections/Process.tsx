@@ -1,74 +1,61 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { prefersReducedMotion } from '../../motion/prefs';
-
-gsap.registerPlugin(ScrollTrigger);
+import { MessageSquare, Sparkles, Rocket } from 'lucide-react';
 
 const STEPS = [
-  { n: '01', t: 'Understand', d: 'We understand your business, requirements and operational challenges.', o: ['Discovery call', 'Process & data review', 'Success criteria'] },
-  { n: '02', t: 'Strategize', d: 'We define the right technical approach and solution architecture.', o: ['Solution architecture', 'Scope & milestones', 'Stack selection'] },
-  { n: '03', t: 'Build', d: 'We design, develop, test and refine your solution.', o: ['Iterative sprints', 'Reviews & demos', 'Testing & QA'] },
-  { n: '04', t: 'Launch & Support', d: 'We deliver your solution and help you move forward.', o: ['Deployment', 'Handover & training', 'Ongoing improvement'] },
+  {
+    n: '01',
+    icon: MessageSquare,
+    t: 'Tell us what you need',
+    d: 'Share your business, products, or daily bottleneck in plain words — no technical background needed.',
+  },
+  {
+    n: '02',
+    icon: Sparkles,
+    t: 'We build & connect it',
+    d: 'We design your website, smart catalog, or AI system and connect it cleanly to your WhatsApp & Instagram.',
+  },
+  {
+    n: '03',
+    icon: Rocket,
+    t: 'Launch & stay supported',
+    d: 'You get a working system you can actually use every day, with simple guidance and ongoing help.',
+  },
 ];
 
-/**
- * Narrative motion: a connected timeline whose progress line fills with scroll position
- * (scrubbed, not pinned) and lights each stage as it is reached.
- */
 export function Process() {
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const steps = el.querySelectorAll<HTMLElement>('.step');
-    if (prefersReducedMotion()) {
-      steps.forEach((s) => s.classList.add('is-on'));
-      el.style.setProperty('--progress', '1');
-      return;
-    }
-    const st = ScrollTrigger.create({
-      trigger: el.querySelector('.timeline'),
-      start: 'top 75%',
-      end: 'bottom 55%',
-      onUpdate: (self) => {
-        el.style.setProperty('--progress', self.progress.toFixed(3));
-        steps.forEach((s, i) => s.classList.toggle('is-on', self.progress >= i / steps.length + 0.02 || self.progress > 0.98));
-      },
-    });
-    return () => st.kill();
-  }, []);
-
   return (
-    <section ref={ref} className="section process" aria-labelledby="process-title">
+    <section className="section rs-process" aria-labelledby="process-title">
       <div className="container">
-        <header className="section-head">
+        <header className="section-head section-head--center">
           <span className="eyebrow" data-reveal>
-            How we work
+            How it works
           </span>
           <h2 id="process-title" data-reveal>
-            From your first idea to a working solution.
+            Simple from day one.
           </h2>
+          <p data-reveal>Three straightforward steps to get your website, catalog, or AI system live.</p>
         </header>
-        <ol className="timeline">
-          <span className="timeline__rail" aria-hidden="true">
-            <span className="timeline__fill" />
-          </span>
-          {STEPS.map((s) => (
-            <li className="step" key={s.n}>
-              <span className="step__node" aria-hidden="true" />
-              <span className="step__n">{s.n}</span>
-              <h3 className="step__t">{s.t}</h3>
-              <p className="step__d">{s.d}</p>
-              <ul className="step__o">
-                {s.o.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
+        <div className="rs-steps-wrap">
+          <div className="rs-steps-track" aria-hidden="true">
+            <span className="rs-steps-track__dot" />
+          </div>
+          <ol className="rs-steps" data-reveal-group>
+            {STEPS.map((s) => {
+              const Icon = s.icon;
+              return (
+                <li className="rs-step" key={s.n} data-reveal>
+                  <div className="rs-step__head">
+                    <span className="rs-step__num">{s.n}</span>
+                    <span className="rs-step__icon" aria-hidden="true">
+                      <Icon size={18} strokeWidth={1.8} />
+                    </span>
+                  </div>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
       </div>
     </section>
   );

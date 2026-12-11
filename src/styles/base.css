@@ -151,34 +151,49 @@ html.has-custom-cursor select {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.16em;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--c-gold);
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-warm);
+  background: rgba(var(--rgb-crimson), 0.42);
 }
 .eyebrow::before {
   content: '';
-  width: 22px;
-  height: 1px;
-  background: var(--c-steel);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-platinum);
 }
 
 .section-head {
   display: grid;
-  gap: var(--s-5);
-  max-width: 860px;
-  margin-bottom: var(--s-8);
+  gap: var(--s-4);
+  max-width: 760px;
+  margin-bottom: var(--s-7);
+}
+.section-head--center {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
 }
 .section-head h2 {
+  font-family: var(--font-poster);
   font-size: var(--fs-2xl);
-  text-transform: uppercase;
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+  color: var(--c-platinum);
 }
 .section-head p {
   color: var(--text-muted);
   font-size: var(--fs-md);
-  max-width: 640px;
+  max-width: 580px;
 }
 .section-head--split {
   max-width: none;

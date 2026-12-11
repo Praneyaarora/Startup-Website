@@ -23,7 +23,7 @@ export const INDUSTRIES: Industry[] = [
       'Online reservation systems',
       'Customer insights',
     ],
-    services: ['Business Intelligence', 'Website Development'],
+    services: ['Static & Dynamic Websites', 'Smart Catalog & Magazine Designs'],
     mockup: {
       title: 'Menu performance · sample data',
       kpis: [
@@ -48,7 +48,7 @@ export const INDUSTRIES: Industry[] = [
     name: 'Bars & Hospitality',
     intro: 'Bring bookings, revenue and guest information into one place so the team can plan the night.',
     solutions: ['Business reporting', 'Reservation platforms', 'Revenue dashboards', 'Digital presence', 'Customer management'],
-    services: ['Web Applications', 'Business Intelligence'],
+    services: ['Static & Dynamic Websites', 'AI WhatsApp & Instagram Management'],
     mockup: {
       title: 'Tonight · reservations',
       kpis: [
@@ -75,7 +75,7 @@ export const INDUSTRIES: Industry[] = [
       'Data extraction',
       'Workflow automation',
     ],
-    services: ['AI and Automation', 'Business Intelligence'],
+    services: ['AI Systems for Local Businesses', 'Static & Dynamic Websites'],
     mockup: {
       title: 'Document intake · auto-extracted',
       kpis: [
@@ -96,7 +96,7 @@ export const INDUSTRIES: Industry[] = [
     name: 'Retail Stores',
     intro: 'See what sells, forecast demand and keep the right stock on the shelf — online and offline.',
     solutions: ['Sales analytics', 'Inventory tracking', 'Product performance dashboards', 'Demand forecasting', 'E-commerce websites'],
-    services: ['Machine Learning', 'Business Intelligence'],
+    services: ['Smart Catalog & Magazine Designs', 'AI WhatsApp & Instagram Management'],
     mockup: {
       title: 'Weekly sales vs forecast',
       kpis: [
@@ -112,7 +112,7 @@ export const INDUSTRIES: Industry[] = [
     name: 'Shopping Malls',
     intro: 'Centralise footfall, tenant and operations data into dashboards management actually uses.',
     solutions: ['Visitor analytics', 'Tenant reporting', 'Centralized dashboards', 'Operations management', 'Digital information platforms'],
-    services: ['Business Intelligence', 'Web Applications'],
+    services: ['Smart Catalog & Magazine Designs', 'Static & Dynamic Websites'],
     mockup: {
       title: 'Footfall by hour · sample week',
       kpis: [
@@ -132,7 +132,7 @@ export const INDUSTRIES: Industry[] = [
     name: 'Startups & Small Businesses',
     intro: 'Go from idea to a working product quickly — website, MVP, analytics and automation included.',
     solutions: ['Business websites', 'Custom software', 'Analytics', 'Automation', 'MVP development', 'AI integrations'],
-    services: ['Custom Solutions', 'Web Applications'],
+    services: ['AI Systems for Local Businesses', 'Static & Dynamic Websites'],
     mockup: {
       title: 'MVP roadmap',
       kpis: [

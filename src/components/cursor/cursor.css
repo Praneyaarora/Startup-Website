@@ -23,7 +23,7 @@
 .cursor__dot::before {
   width: 6px;
   height: 6px;
-  background: var(--c-platinum);
+  background: var(--c-brand-light);
   transition:
     width 0.25s var(--ease-out),
     height 0.25s var(--ease-out),
@@ -32,7 +32,7 @@
 .cursor__ring::before {
   width: 34px;
   height: 34px;
-  border: 1px solid rgba(var(--rgb-platinum), 0.45);
+  border: 1px solid rgba(var(--rgb-brand), 0.4);
   transition:
     width 0.35s var(--ease-out),
     height 0.35s var(--ease-out),
@@ -43,8 +43,8 @@
 .cursor__ring[data-state='link']::before {
   width: 52px;
   height: 52px;
-  border-color: rgba(var(--rgb-platinum), 0.7);
-  background: rgba(var(--rgb-platinum), 0.06);
+  border-color: rgba(var(--rgb-brand), 0.75);
+  background: rgba(var(--rgb-brand), 0.08);
 }
 .cursor__dot[data-state='link']::before {
   width: 4px;
@@ -54,7 +54,7 @@
   width: 84px;
   height: 84px;
   border-color: transparent;
-  background: var(--c-platinum);
+  background: var(--c-brand);
 }
 .cursor__dot[data-state='view']::before,
 .cursor__dot[data-state='text']::before,

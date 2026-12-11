@@ -25,19 +25,19 @@ export default function Contact() {
   return (
     <>
       <section className="page-hero page-hero--contact" aria-labelledby="contact-title">
-        <ParticleField formation="network" interactive cameraZ={11} rotation={[0.15, 0.3, 0]} lineOpacity={0.24} opacity={0.9} densityScale={0.7} mouseRadius={1.9} />
+        <ParticleField formation="ambient" interactive cameraZ={11} lineOpacity={0.07} opacity={0.55} densityScale={0.7} mouseRadius={1.5} />
         <div className="page-hero__shade" aria-hidden="true" />
         <div className="container page-hero__inner">
           <span className="eyebrow hero-in" style={{ ['--d' as string]: 0 }}>
             Contact
           </span>
           <h1 id="contact-title" className="page-hero__title">
-            <span className="hero-in" style={{ ['--d' as string]: 1 }}>Let&apos;s talk about</span>
-            <span className="hero-in" style={{ ['--d' as string]: 2 }}>what you want to build.</span>
+            <span className="hero-in" style={{ ['--d' as string]: 1 }}>Tell us what your</span>
+            <span className="hero-in" style={{ ['--d' as string]: 2 }}>business needs.</span>
           </h1>
           <p className="page-hero__lead hero-in" style={{ ['--d' as string]: 3 }}>
-            Tell us a little about your business and what you&apos;re trying to achieve. We&apos;ll explore how
-            technology can help.
+            Share a few lines about your shop or service — whether you want a website, WhatsApp &amp; Instagram AI, a
+            smart catalog, or a practical AI workflow.
           </p>
         </div>
       </section>

@@ -57,10 +57,10 @@ const common = /* glsl */ `
   }
 
   vec3 palette(float t) {
-    vec3 c0 = vec3(0.145, 0.216, 0.271); // #253745
-    vec3 c1 = vec3(0.290, 0.361, 0.416); // #4A5C6A
-    vec3 c2 = vec3(0.608, 0.659, 0.671); // #9BA8AB
-    vec3 c3 = vec3(0.800, 0.816, 0.812); // #CCD0CF
+    vec3 c0 = vec3(0.45, 0.14, 0.08); // warm oxblood
+    vec3 c1 = vec3(0.75, 0.45, 0.16); // burnt ochre
+    vec3 c2 = vec3(0.894, 0.710, 0.235); // #E4B53C mustard gold
+    vec3 c3 = vec3(0.949, 0.867, 0.573); // #F2DD92 butter cream
     t = clamp(t, 0.0, 1.0) * 3.0;
     if (t < 1.0) return mix(c0, c1, t);
     if (t < 2.0) return mix(c1, c2, t - 1.0);
@@ -103,7 +103,7 @@ export const pointsVertex = /* glsl */ `
     float flowFade = aFlow > 0.0 ? sin(vFlowT * 3.14159) : 1.0;
     flowFade = mix(flowFade, 1.0, smoothstep(0.0, 0.6, uMorph));
     vAlpha = uOpacity * fade * depthFade * flowFade;
-    vColor = mix(palette(aTone), vec3(0.86, 0.88, 0.875), infl * 0.45);
+    vColor = mix(palette(aTone), vec3(0.98, 0.92, 0.68), infl * 0.55);
   }
 `;
 
@@ -155,7 +155,7 @@ export const linesFragment = /* glsl */ `
   varying float vAlpha;
   varying float vInfl;
   void main() {
-    vec3 col = mix(vec3(0.290, 0.361, 0.416), vec3(0.608, 0.659, 0.671), 0.35 + vInfl * 0.65);
+    vec3 col = mix(vec3(0.55, 0.24, 0.12), vec3(0.949, 0.867, 0.573), 0.35 + vInfl * 0.65);
     float a = uLineOpacity * vAlpha * (1.0 - smoothstep(0.0, 0.45, uMorph)) * (1.0 + vInfl * 1.2);
     gl_FragColor = vec4(col, a);
   }

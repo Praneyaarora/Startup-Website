@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { Cursor } from '../cursor/Cursor';
+import { FlyingBeeField } from '../particles/FlyingBeeField';
 import { useSmoothScroll } from '../../motion/SmoothScroll';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -37,6 +38,7 @@ export function Layout() {
         Skip to content
       </a>
       <Cursor />
+      <FlyingBeeField />
       <Navbar />
       <main id="main" ref={mainRef} tabIndex={-1}>
         <Suspense fallback={<div className="route-loading" aria-busy="true" />}>

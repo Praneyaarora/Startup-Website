@@ -69,19 +69,19 @@ export default function Work() {
   return (
     <>
       <section className="page-hero page-hero--work" aria-labelledby="work-title">
-        <ParticleField formation="network" interactive cameraZ={12} rotation={[0.1, 0, 0]} lineOpacity={0.2} opacity={0.85} densityScale={0.8} />
+        <ParticleField formation="ambient" interactive cameraZ={12} lineOpacity={0.07} opacity={0.55} densityScale={0.7} />
         <div className="page-hero__shade" aria-hidden="true" />
         <div className="container page-hero__inner">
           <span className="eyebrow hero-in" style={{ ['--d' as string]: 0 }}>
-            Our work
+            Examples
           </span>
           <h1 id="work-title" className="page-hero__title">
-            <span className="hero-in" style={{ ['--d' as string]: 1 }}>Good ideas deserve</span>
-            <span className="hero-in" style={{ ['--d' as string]: 2 }}>great execution.</span>
+            <span className="hero-in" style={{ ['--d' as string]: 1 }}>Simple tools built for</span>
+            <span className="hero-in" style={{ ['--d' as string]: 2 }}>everyday business.</span>
           </h1>
           <p className="page-hero__lead hero-in" style={{ ['--d' as string]: 3 }}>
-            A selection of concept projects and demonstrations across analytics, machine learning, computer vision and
-            web development — each designed around a real business problem.
+            See clear examples of the websites, AI WhatsApp &amp; Instagram setups, smart digital catalogs, and local
+            AI systems we build.
           </p>
         </div>
       </section>

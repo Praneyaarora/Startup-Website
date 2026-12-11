@@ -1,16 +1,12 @@
 /**
- * Concept / demonstration projects. These are NOT client engagements — the UI labels them
- * clearly as concepts and every number shown in their previews is sample data.
+ * Practical example concepts showing what we build for local & growing businesses.
  */
 export const WORK_FILTERS = [
   'All',
-  'Data Analytics',
-  'Dashboards',
-  'Machine Learning',
-  'Computer Vision',
   'Websites',
-  'Web Applications',
-  'Automation',
+  'WhatsApp & IG AI',
+  'Smart Catalogs',
+  'Business AI',
 ] as const;
 
 export type WorkFilter = (typeof WORK_FILTERS)[number];
@@ -32,119 +28,92 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: 'cafepulse',
-    name: 'CafePulse',
-    category: 'Data Analytics / Dashboard',
-    tags: ['Data Analytics', 'Dashboards'],
-    summary: 'A cafe analytics dashboard concept for revenue, menu performance and stock.',
+    slug: 'hospitality-one',
+    name: 'Local Business Website & Booking',
+    category: 'Static & Dynamic Website',
+    tags: ['Websites'],
+    summary: 'A clean, fast website with service details, pricing, and instant customer booking.',
     overview:
-      'CafePulse brings point-of-sale exports, inventory sheets and daily notes into one dashboard so a cafe owner can see how the business is doing in under a minute.',
+      'Built so customers immediately understand what you offer, check availability, and book or enquire in under 30 seconds on their phone.',
     problem:
-      'Small cafes usually keep sales in the POS, stock in a spreadsheet and supplier orders in a notebook. Owners end up guessing which items earn the most, when to add staff and what to reorder.',
+      'Many local businesses rely on slow or outdated links where customers cannot easily find prices, timings, or how to book.',
     solution:
-      'A cleaned, automated data pipeline feeding a single dashboard: revenue by hour and day, item-level margins, slow movers, and stock levels with reorder alerts — designed to be read on a phone between shifts.',
+      'A mobile-first static or dynamic website with clear pages, an easy-to-edit menu/service list, and a simple admin view for incoming bookings.',
     features: [
-      { title: 'Revenue monitoring', text: 'Daily, weekly and monthly revenue with comparisons to the previous period.' },
-      { title: 'Sales trends', text: 'Hour-of-day and day-of-week patterns to plan staffing and promotions.' },
-      { title: 'Menu performance', text: 'Units, revenue and margin per item to spot stars and slow movers.' },
-      { title: 'Inventory tracking', text: 'Stock levels with simple reorder thresholds per ingredient.' },
-      { title: 'Business reporting', text: 'A one-page weekly summary generated automatically.' },
+      { title: 'Clear offer & pricing', text: 'Visitors see what you do and what it costs right away.' },
+      { title: 'Fast on mobile', text: 'Loads quickly even on ordinary mobile connections.' },
+      { title: 'Online booking / enquiry', text: 'Customers pick a slot or send details in a few taps.' },
+      { title: 'Simple admin control', text: 'Update timings, offers, or bookings without touching code.' },
     ],
-    stack: ['Python', 'Pandas', 'PostgreSQL', 'Power BI', 'Plotly'],
-    contactService: 'Business Intelligence',
-    year: 'Concept · 2026',
+    stack: ['React', 'Next.js', 'TypeScript', 'Supabase'],
+    contactService: 'Static & Dynamic Websites',
+    year: 'Example · 2026',
   },
   {
-    slug: 'ledgerlens',
-    name: 'LedgerLens',
-    category: 'Financial Analytics',
-    tags: ['Dashboards', 'Data Analytics', 'Automation'],
-    summary: 'A financial reporting and analytics dashboard concept for firms and their clients.',
+    slug: 'cafepulse',
+    name: '24/7 WhatsApp & IG Assistant',
+    category: 'AI WhatsApp & Instagram Management',
+    tags: ['WhatsApp & IG AI', 'Business AI'],
+    summary: 'Smart reply assistant that answers customer DMs & WhatsApp messages and books orders.',
     overview:
-      'LedgerLens turns ledgers, bank statements and invoices into clear financial summaries — built with CA firms and finance teams in mind.',
+      'Automatically handles common customer messages on WhatsApp and Instagram DMs using your real catalog, prices, and business hours.',
     problem:
-      'Month-end reporting often means copying figures between spreadsheets, reconciling by hand and rebuilding the same charts for every client.',
+      'Owners miss enquiries while serving walk-in customers or after closing hours, losing ready-to-buy leads.',
     solution:
-      'Automated extraction and categorisation of financial documents feeding a reporting layer with period comparisons, expense breakdowns and exportable client-ready summaries.',
+      'An AI assistant connected to WhatsApp and Instagram that answers politely in seconds, collects order/booking details, and hands off to you when needed.',
     features: [
-      { title: 'Financial summaries', text: 'Revenue, expenses, profit and cash position at a glance.' },
-      { title: 'Revenue & expense reporting', text: 'Breakdowns by category, client, vendor or cost centre.' },
-      { title: 'Period comparisons', text: 'Month-on-month, quarter-on-quarter and year-on-year views.' },
-      { title: 'Interactive visualizations', text: 'Drill from a total down to the transactions behind it.' },
-      { title: 'Performance monitoring', text: 'Configurable thresholds that flag unusual movements.' },
+      { title: 'Instant DM & WhatsApp replies', text: 'Answers price, stock, and timing questions 24/7.' },
+      { title: 'Smart lead capture', text: 'Collects customer name, item interest, and preferred time.' },
+      { title: 'Automated follow-ups', text: 'Sends gentle booking confirmations and reminders.' },
+      { title: 'Human handoff anytime', text: 'You can step into any chat with one click.' },
     ],
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'React', 'TypeScript', 'Plotly'],
-    contactService: 'Business Intelligence',
-    year: 'Concept · 2026',
+    stack: ['Node.js', 'FastAPI', 'LLM APIs', 'n8n'],
+    contactService: 'AI WhatsApp & Instagram Management',
+    year: 'Example · 2026',
   },
   {
     slug: 'retailorbit',
-    name: 'RetailOrbit',
-    category: 'Retail Intelligence',
-    tags: ['Data Analytics', 'Dashboards', 'Machine Learning', 'Web Applications'],
-    summary: 'A retail analytics platform concept with store-level reporting and demand forecasting.',
+    name: 'Digital Lookbook & Smart Catalog',
+    category: 'Smart Catalog & Magazine Design',
+    tags: ['Smart Catalogs', 'Websites'],
+    summary: 'An interactive magazine-style product catalog customers can browse and order from on WhatsApp.',
     overview:
-      'RetailOrbit is a web platform that combines sales, inventory and product data across stores, with a forecasting model to help plan stock.',
+      'Replaces bulky 40MB PDFs with a clean, interactive magazine link that opens fast on WhatsApp and Instagram.',
     problem:
-      'Multi-store retailers struggle to compare branches, often overstock slow items and run out of best sellers because demand is estimated by instinct.',
+      'Heavy PDF catalogs are hard to zoom on phones, never stay updated when prices change, and require customers to screenshot products to order.',
     solution:
-      'A central web application with store-level dashboards, product trend analysis and an ML demand forecast per SKU that feeds suggested reorder quantities.',
+      'A sleek digital magazine catalog with categories, clear photos, prices, and a direct "Order on WhatsApp" button on every item.',
     features: [
-      { title: 'Sales performance', text: 'Revenue and units by store, category and product.' },
-      { title: 'Inventory analytics', text: 'Days of cover, sell-through and low-stock alerts.' },
-      { title: 'Product trends', text: 'Rising and falling products with seasonality context.' },
-      { title: 'Store-level reporting', text: 'Branch comparisons on the same, fair metrics.' },
-      { title: 'Demand forecasting', text: 'Gradient-boosted forecasts with confidence ranges.' },
+      { title: 'Magazine-grade layout', text: 'Clean editorial spacing that makes products look premium.' },
+      { title: 'One-tap WhatsApp order', text: 'Customers send the exact product name & price in one tap.' },
+      { title: 'Instant price updates', text: 'Change stock or pricing once — every shared link updates.' },
+      { title: 'QR code ready', text: 'Works great on tables, packaging, and showroom counters.' },
     ],
-    stack: ['Python', 'Scikit-learn', 'XGBoost', 'FastAPI', 'PostgreSQL', 'React', 'Next.js'],
-    contactService: 'Machine Learning',
-    year: 'Concept · 2026',
+    stack: ['React', 'TypeScript', 'Tailwind CSS'],
+    contactService: 'Smart Catalog & Magazine Designs',
+    year: 'Example · 2026',
   },
   {
-    slug: 'visioncheck',
-    name: 'VisionCheck',
-    category: 'AI / Computer Vision',
-    tags: ['Computer Vision', 'Machine Learning'],
-    summary: 'A demonstration of image classification and visual recognition with confidence output.',
+    slug: 'ledgerlens',
+    name: 'Local Shop AI Operations System',
+    category: 'AI Systems for Local Businesses',
+    tags: ['Business AI'],
+    summary: 'Practical AI tools for daily customer queries, invoice/bill summaries, and repeat reminders.',
     overview:
-      'VisionCheck demonstrates how a convolutional neural network can inspect product images, classify them and explain how confident it is.',
+      'A simple behind-the-scenes AI system tailored for local shops, clinics, and service teams to cut repetitive manual work.',
     problem:
-      'Manual visual inspection is slow and inconsistent, and small defects are easy to miss when people review hundreds of items a day.',
+      'Small teams spend hours every evening replying to repeat questions, checking messy spreadsheets, and chasing pending follow-ups.',
     solution:
-      'A CNN classifier with an upload interface: images are pre-processed, classified, and returned with class probabilities and highlighted regions of interest for a human reviewer.',
+      'A focused AI workflow that reads incoming orders or bills, updates a clean daily summary, and sends timely customer updates automatically.',
     features: [
-      { title: 'Image input', text: 'Upload or capture an image directly in the browser.' },
-      { title: 'Model prediction', text: 'A fine-tuned CNN returns the most likely class.' },
-      { title: 'Classification output', text: 'Clear pass / review / reject outcomes.' },
-      { title: 'Confidence visualization', text: 'Per-class probability bars so results are never a black box.' },
-      { title: 'Image analysis', text: 'Bounding boxes around the regions that influenced the prediction.' },
+      { title: 'Daily summary in plain English', text: 'See today’s enquiries, orders, and pending tasks.' },
+      { title: 'Document & bill reading', text: 'Pulls totals and customer info from uploaded bills.' },
+      { title: 'Repeat customer reminders', text: 'Friendly check-ins for renewals, refills, or visits.' },
+      { title: 'Built around your rules', text: 'Follows your exact pricing, discounts, and working hours.' },
     ],
-    stack: ['PyTorch', 'OpenCV', 'Ultralytics YOLO', 'FastAPI', 'React'],
-    contactService: 'Computer Vision',
-    year: 'Demo · 2026',
-  },
-  {
-    slug: 'hospitality-one',
-    name: 'Hospitality One',
-    category: 'Web Development',
-    tags: ['Websites', 'Web Applications'],
-    summary: 'A modern restaurant website and reservation platform concept with an admin view.',
-    overview:
-      'Hospitality One pairs a fast, elegant restaurant website with a booking system and a simple admin panel for the floor team.',
-    problem:
-      'Many restaurants rely on phone bookings and outdated websites that are hard to update, so menus go stale and tables go unfilled.',
-    solution:
-      'A responsive website with an editable menu, a reservation flow with availability rules set by the restaurant, and an admin view to manage bookings and covers.',
-    features: [
-      { title: 'Restaurant information', text: 'Story, location, hours and contact details that are easy to edit.' },
-      { title: 'Menu', text: 'Structured, searchable menu with dietary tags.' },
-      { title: 'Booking interface', text: 'Guests choose party size, date and time in a few taps.' },
-      { title: 'Responsive design', text: 'Designed for phones first, polished on every screen.' },
-      { title: 'Admin management', text: 'A simple dashboard to confirm, move or cancel bookings.' },
-    ],
-    stack: ['Next.js', 'React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
-    contactService: 'Website Development',
-    year: 'Concept · 2026',
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LLM APIs'],
+    contactService: 'AI Systems for Local Businesses',
+    year: 'Example · 2026',
   },
 ];
 
