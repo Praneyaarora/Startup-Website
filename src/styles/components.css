@@ -303,12 +303,6 @@
   transition: transform 0.08s linear;
   pointer-events: none;
 }
-.flying-bee-layer {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 95;
-}
 .nav__mobile {
   position: absolute;
   top: 100%;

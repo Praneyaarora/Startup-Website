@@ -115,16 +115,10 @@ export function ContactForm({ initialService = '', initialIndustry = '' }: Props
         <CheckCircle2 size={36} strokeWidth={1.5} />
         <h3>Thank you, {values.fullName.split(' ')[0]}.</h3>
         {result.mode === 'local' ? (
-          <>
-            <p>
-              Your enquiry has been <strong>saved in this browser only</strong>. This website is running in preview
-              mode and is not yet connected to an email service or database, so no message has been sent.
-            </p>
-            <p className="muted small">
-              Site owners: connect Supabase or a form endpoint in <code>.env.local</code> (see README → Backend) to
-              receive enquiries.
-            </p>
-          </>
+          <p>
+            Your enquiry has been saved locally in this browser. For an immediate response, please call or message our
+            team directly on WhatsApp below.
+          </p>
         ) : (
           <p>
             Your enquiry about <strong>{values.service}</strong> has been received. We&apos;ll get back to you by{' '}

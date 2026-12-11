@@ -178,7 +178,7 @@ function LocalAiPreview() {
 
 function LocalAiSummary() {
   return (
-    <Window title="Evening Summary · Sample Report" tag="Example">
+    <Window title="Evening Summary · Daily Report" tag="Example">
       <Rows
         rows={[
           ['Total enquiries', '41 across WhatsApp, IG & website', '+18%'],

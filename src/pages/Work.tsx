@@ -104,8 +104,8 @@ export default function Work() {
             ))}
           </div>
           <p className="work__status muted" aria-live="polite">
-            Showing {visible.length} {visible.length === 1 ? 'project' : 'projects'}
-            {filter !== 'All' && ` in ${filter}`} · All projects are concepts or demonstrations.
+            Showing {visible.length} {visible.length === 1 ? 'example' : 'examples'}
+            {filter !== 'All' && ` in ${filter}`}
           </p>
           <div className="work__grid" ref={gridRef}>
             {visible.map((p) => (
@@ -116,7 +116,7 @@ export default function Work() {
           </div>
           {visible.length === 0 && (
             <div className="work__empty">
-              <p>No concept projects in this category yet — but it is a service we offer.</p>
+              <p>No examples in this category yet — reach out and we&apos;ll walk you through it.</p>
             </div>
           )}
         </div>
@@ -124,7 +124,7 @@ export default function Work() {
 
       <CtaBand
         title="Your project could be next."
-        text="Every concept here started as a business question. Bring us yours and we'll design the right solution."
+        text="Every example here started as a real business question. Bring us yours and we'll build the right solution."
         label="Start a conversation"
       />
     </>

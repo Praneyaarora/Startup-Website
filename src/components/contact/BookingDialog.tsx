@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { X, CalendarClock, CheckCircle2, Loader2 } from 'lucide-react';
+import { X, CalendarClock, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 import { CONTACT_SERVICES } from '../../data/services';
 import { submitEnquiry, type SubmitResult } from '../../services/submitEnquiry';
 import { Button } from '../ui/Button';
@@ -14,8 +14,9 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
   const ref = useRef<HTMLDialogElement>(null);
   const [v, setV] = useState({ fullName: '', email: '', service: '', preferredTimes: '' });
   const [tried, setTried] = useState(false);
-  const [status, setStatus] = useState<'idle' | 'busy' | 'done'>('idle');
+  const [status, setStatus] = useState<'idle' | 'busy' | 'done' | 'error'>('idle');
   const [res, setRes] = useState<SubmitResult | null>(null);
+  const [errMsg, setErrMsg] = useState('');
   const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   useEffect(() => {
@@ -37,9 +38,15 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
     setTried(true);
     if (bad) return;
     setStatus('busy');
-    const r = await submitEnquiry({ kind: 'booking', ...v, timezone: tz, contactMethod: 'Video call' });
-    setRes(r);
-    setStatus('done');
+    setErrMsg('');
+    try {
+      const r = await submitEnquiry({ kind: 'booking', ...v, timezone: tz, contactMethod: 'Video call' });
+      setRes(r);
+      setStatus('done');
+    } catch (err) {
+      setErrMsg(err instanceof Error ? err.message : 'Could not send request. Please try again.');
+      setStatus('error');
+    }
   };
 
   return (
@@ -54,7 +61,7 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
             <h3>Request {res.mode === 'local' ? 'saved' : 'received'}.</h3>
             <p>
               {res.mode === 'local'
-                ? 'Preview mode: your request was stored in this browser only — no message has been sent yet.'
+                ? 'Your request was saved locally in this browser. You can also reach our team directly by call or WhatsApp on the Contact page.'
                 : 'We’ll reply by email to confirm a time that works. Nothing has been booked automatically.'}
             </p>
             <Button variant="ghost" arrow={false} onClick={onClose}>
@@ -94,6 +101,11 @@ export function BookingDialog({ open, onClose }: { open: boolean; onClose: () =>
               <textarea id="bk-times" rows={3} placeholder="e.g. Tue or Thu afternoon, or any weekday after 5 PM" value={v.preferredTimes} onChange={(e) => setV({ ...v, preferredTimes: e.target.value })} aria-invalid={tried && !!errs.preferredTimes} aria-describedby="bk-times-err" />
               <span id="bk-times-err" className="field__error">{tried && errs.preferredTimes}</span>
             </div>
+            {status === 'error' && (
+              <p className="form__error" role="alert">
+                <AlertCircle size={16} /> {errMsg}
+              </p>
+            )}
             <Button type="submit" disabled={status === 'busy'}>
               {status === 'busy' ? (
                 <span className="btn__loading">

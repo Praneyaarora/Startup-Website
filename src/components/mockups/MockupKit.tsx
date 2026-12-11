@@ -126,7 +126,7 @@ export function Heat({ rows, cols, seed }: { rows: string[]; cols: number; seed:
   );
 }
 
-export function Window({ title, children, tag = 'Sample data' }: { title: string; children: ReactNode; tag?: string }) {
+export function Window({ title, children, tag = 'Example' }: { title: string; children: ReactNode; tag?: string }) {
   return (
     <div className="mk-window">
       <div className="mk-window__bar">

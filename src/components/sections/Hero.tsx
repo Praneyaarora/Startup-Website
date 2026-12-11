@@ -59,7 +59,7 @@ export function Hero() {
               <span>&amp; Smart AI.</span>
             </h1>
             <p className="poster-hero__sub hero-in" style={{ ['--d' as string]: 2 }}>
-              simple, useful software for local shops &amp; growing businesses
+              Simple, useful software for local shops &amp; growing businesses
             </p>
             <p className="poster-hero__lead hero-in" style={{ ['--d' as string]: 3 }}>
               Static &amp; dynamic websites, 24/7 AI WhatsApp &amp; Instagram replies, smart magazine catalogs, and

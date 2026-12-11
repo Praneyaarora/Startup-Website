@@ -58,7 +58,7 @@ export function FeatureSplits() {
           <div className="rs-split__card">
             <div className="rs-mock-head">
               <MessageCircle size={16} strokeWidth={1.75} />
-              <span>AI Customer Chat · Sample</span>
+              <span>AI Customer Chat</span>
               <span className="rs-mock-tag">
                 <i className="rs-live-dot" aria-hidden="true" /> Auto-replied
               </span>

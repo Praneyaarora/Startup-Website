@@ -3,9 +3,11 @@
  * accepted the request. Without configuration it stores the enquiry in this browser
  * (localStorage) and the UI says so explicitly.
  *
- * Configure ONE of these in .env.local:
+ * Configure ONE of these in .env.local (and Vercel Environment Variables):
+ *   VITE_GOOGLE_SHEETS_URL                      → Google Apps Script Web App writing to Google Sheets
+ *   VITE_GOOGLE_FORM_URL + VITE_GOOGLE_FORM_ENTRIES → Google Form formResponse POST
  *   VITE_SUPABASE_URL + VITE_SUPABASE_ANON_KEY  → inserts into table `enquiries`
- *   VITE_FORM_ENDPOINT                         → POST JSON to any endpoint
+ *   VITE_FORM_ENDPOINT                          → POST JSON to any endpoint
  */
 export type Enquiry = {
   kind: 'enquiry' | 'booking';
@@ -22,11 +24,16 @@ export type Enquiry = {
   timezone?: string;
 };
 
-export type SubmitResult = { mode: 'supabase' | 'endpoint' | 'local'; ok: true };
+export type SubmitResult = {
+  mode: 'google-sheets' | 'google-form' | 'supabase' | 'endpoint' | 'local';
+  ok: true;
+};
 
 const env = import.meta.env;
 
 export function backendMode(): SubmitResult['mode'] {
+  if (env.VITE_GOOGLE_SHEETS_URL) return 'google-sheets';
+  if (env.VITE_GOOGLE_FORM_URL && env.VITE_GOOGLE_FORM_ENTRIES) return 'google-form';
   if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY) return 'supabase';
   if (env.VITE_FORM_ENDPOINT) return 'endpoint';
   return 'local';
@@ -35,6 +42,53 @@ export function backendMode(): SubmitResult['mode'] {
 export async function submitEnquiry(data: Enquiry): Promise<SubmitResult> {
   const payload = { ...data, submitted_at: new Date().toISOString(), source: window.location.pathname };
   const mode = backendMode();
+
+  if (mode === 'google-sheets') {
+    // Use text/plain so the browser avoids a CORS preflight OPTIONS request that Apps Script rejects.
+    const res = await fetch(env.VITE_GOOGLE_SHEETS_URL as string, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      redirect: 'follow',
+      body: JSON.stringify(payload),
+    });
+    if (!res.ok) throw new Error(`Google Sheets returned ${res.status}.`);
+    const text = await res.text();
+    if (text) {
+      let parsed: { ok?: boolean; error?: string } | null = null;
+      try {
+        parsed = JSON.parse(text) as { ok?: boolean; error?: string };
+      } catch {
+        parsed = null;
+      }
+      if (parsed && parsed.ok === false) {
+        throw new Error(parsed.error || 'Google Sheets rejected the enquiry.');
+      }
+    }
+    return { mode, ok: true };
+  }
+
+  if (mode === 'google-form') {
+    let entries: Record<string, string>;
+    try {
+      entries = JSON.parse(env.VITE_GOOGLE_FORM_ENTRIES as string) as Record<string, string>;
+    } catch {
+      throw new Error('VITE_GOOGLE_FORM_ENTRIES must be valid JSON.');
+    }
+    const body = new URLSearchParams();
+    for (const [field, entryId] of Object.entries(entries)) {
+      const val = (payload as Record<string, unknown>)[field];
+      if (entryId && val !== undefined && val !== null && String(val).trim() !== '') {
+        body.append(entryId, String(val));
+      }
+    }
+    await fetch(env.VITE_GOOGLE_FORM_URL as string, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body,
+    });
+    return { mode, ok: true };
+  }
 
   if (mode === 'supabase') {
     const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/enquiries`, {
